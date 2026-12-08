@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/liustack/modlens/main/assets/banner.jpg" width="100%" alt="ModLens" />
-</p>
+![ModLens](https://raw.githubusercontent.com/liustack/modlens/main/assets/banner.jpg)
 
 <h1 align="center">ModLens</h1>
 
@@ -29,7 +27,7 @@ DeepSeek 的主力对话模型和 GLM-5.3 本体仍是纯文本，无法读图�
 
 ## 赞助商
 
-<a href="https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme"><img src="https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg" width="100%" alt="ModelGo：一个 API Key，调用全球主流大模型"></a>
+[![ModelGo：一个 API Key，调用全球主流大模型](https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg)](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)
 
 感谢 **[ModelGo](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)** 赞助 ModLens。ModelGo 提供企业级 AI 大模型 API，一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等热门模型及图片、语音、视频多模态模型。**注册享 6 折 DeepSeek V4.1 Flash，首充最高赠 25 美元。**
 

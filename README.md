@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/liustack/modlens/main/assets/banner.jpg" width="100%" alt="ModLens" />
-</p>
+![ModLens](https://raw.githubusercontent.com/liustack/modlens/main/assets/banner.jpg)
 
 <h1 align="center">ModLens</h1>
 
@@ -29,7 +27,7 @@ DeepSeek's flagship chat models, and GLM-5.3 itself, are text-only and cannot re
 
 ## Sponsors
 
-<a href="https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme"><img src="https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg" width="100%" alt="ModelGo: one API key for the world's leading models"></a>
+[![ModelGo: one API key for the world's leading models](https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg)](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)
 
 Thanks to **[ModelGo](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)** for sponsoring ModLens. ModelGo provides an enterprise-grade AI model API: one API key reaches Claude, GPT, Gemini, DeepSeek and other popular models, plus image, speech and video models. **Sign up for 40% off DeepSeek V4.1 Flash, and get up to $25 extra on your first top-up.**
 
