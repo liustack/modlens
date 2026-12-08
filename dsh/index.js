@@ -575,13 +575,13 @@ function registerPasteRoute(ctx, host, ownProviders, config = {}) {
   // exists, and without the counter it was written back into the just-
   // emptied cache and served for a full TTL.
   let topologyEpoch = 0
-  if (typeof host.on === 'function') {
-    host.on('llm/adapters-updated', () => {
-      topologyEpoch += 1
-      verdicts.clear()
-    })
-  }
-  ctx.webServer.register({
+  // On the webServer scope, not the plugin root: this runs again each time
+  // webServer comes back, and a root listener would outlive every round (#136).
+  ctx.on('llm/adapters-updated', () => {
+    topologyEpoch += 1
+    verdicts.clear()
+  })
+  const route = {
     name: 'modlens-paste',
     kind: 'exact',
     path: '/modlens/paste',
@@ -682,7 +682,8 @@ function registerPasteRoute(ctx, host, ownProviders, config = {}) {
         res.end(JSON.stringify({ error: String(error?.message ? error.message : error) }))
       }
     },
-  })
+  }
+  ctx.effect(() => ctx.webServer.register(route), 'modlens: paste route')
 }
 
 /**
@@ -2620,7 +2621,7 @@ const SPONSOR_IMAGE = join(dirname(fileURLToPath(import.meta.url)), 'sponsor-mod
 
 function registerSponsorRoute(ctx) {
   let bytes = null
-  ctx.webServer.register({
+  const route = {
     name: 'modlens-sponsor',
     kind: 'exact',
     path: '/modlens/sponsor.jpg',
@@ -2642,12 +2643,13 @@ function registerSponsorRoute(ctx) {
       })
       res.end(req.method === 'HEAD' ? undefined : bytes)
     },
-  })
+  }
+  ctx.effect(() => ctx.webServer.register(route), 'modlens: sponsor banner route')
 }
 
 function registerConfigRoute(ctx) {
   registerSponsorRoute(ctx)
-  ctx.webServer.register({
+  const route = {
     name: 'modlens-config',
     kind: 'exact',
     path: '/modlens/config',
@@ -2704,7 +2706,8 @@ function registerConfigRoute(ctx) {
         send(400, { error: String(error?.message ?? error) })
       }
     },
-  })
+  }
+  ctx.effect(() => ctx.webServer.register(route), 'modlens: settings card route')
 }
 
 // The two halves of the settings card that live on this side of the socket,

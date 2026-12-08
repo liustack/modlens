@@ -25,7 +25,11 @@ const canon = (target: string): string =>
 const injectAvailable =
     (services: Record<string, unknown>) =>
     (deps: string[], run: (scope: unknown) => void): void => {
-        if (deps.every((dep) => Object.hasOwn(services, dep))) run(services);
+        // effect hands back what it runs, as cordis does: host routes are
+        // registered through it so they leave with the scope (#136).
+        if (deps.every((dep) => Object.hasOwn(services, dep))) {
+            run({ effect: (fn: () => unknown) => fn(), ...services });
+        }
     };
 
 /** Isolated paste directories handed to every route under test. */
@@ -2255,6 +2259,12 @@ describe('dsh paste-to-path host route', () => {
                 register: (route: { name: string; path: string; handler: RouteHandler }) =>
                     routes.push(route),
             },
+            effect: (fn: () => unknown) => fn(),
+            // The paste route listens on the webServer scope, not the plugin
+            // root (#136), so the topology event is caught here.
+            on: (event: string, fn: () => void) => {
+                if (events) events[event] = fn;
+            },
         };
         plugin.apply(
             {
@@ -2332,6 +2342,8 @@ describe('dsh paste-to-path host route', () => {
                 register: (route: { name: string; path: string; handler: RouteHandler }) =>
                     routes.push(route),
             },
+            effect: (fn: () => unknown) => fn(),
+            on: () => {},
         };
         plugin.apply(
             {

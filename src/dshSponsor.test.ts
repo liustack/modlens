@@ -27,7 +27,9 @@ describe('the sponsor banner route', () => {
                     registerAdapter: () => () => {},
                 },
                 inject: (deps: string[], run: (scope: unknown) => void) => {
-                    if (deps.every((dep) => dep === 'webServer')) run({ webServer });
+                    if (deps.every((dep) => dep === 'webServer')) {
+                        run({ webServer, effect: (fn: () => unknown) => fn(), on: () => () => {} });
+                    }
                 },
             } as never,
             { pasteToPath: false, ...config },
