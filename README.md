@@ -32,6 +32,12 @@
 
 DeepSeek's flagship chat models, and GLM-5.3 itself, are text-only and cannot read images. GLM-5.3-Flash is native multimodal. ModLens is a plug-in vision engine that gives a text-only model sight. **ModLens reads images pasted straight into the chat**, no saving to a file and passing a path first.
 
+## Sponsors
+
+<a href="https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme"><img src="https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg" width="100%" alt="ModelGo: one API key for the world's leading models"></a>
+
+Thanks to **[ModelGo](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)** for sponsoring ModLens. ModelGo provides an enterprise-grade AI model API: one API key reaches Claude, GPT, Gemini, DeepSeek and other popular models, plus image, speech and video models. **Sign up for 40% off DeepSeek V4.1 Flash, and get up to $25 extra on your first top-up.**
+
 ## Talk to us
 
 Issues are welcome any time: [open one](https://github.com/liustack/modlens/issues/new/choose). Follow the liustack WeChat official account, and come find me on X: **[@liustack](https://x.com/liustack)**. What you built with it, which harness you are on, and what should come next are all shared on WeChat and X. A proper community space is on the way.
