@@ -267,6 +267,7 @@ window.__ModuleLoader__.load({
         envSourced:
           'These come from environment variables. Saving copies them into the config file, which then becomes this engine’s only source.',
         sponsorLine: 'One API key for the world’s leading models. New users get up to $25 extra on their first top-up.',
+        sponsoredBy: 'ModLens is sponsored by ModelGo',
       },
       zh: {
         title: '视觉引擎（ModLens）',
@@ -304,6 +305,7 @@ window.__ModuleLoader__.load({
         saveFailed: '保存失败',
         envSourced: '这些值来自环境变量。保存会把它们写进配置文件，此后该引擎只认配置文件。',
         sponsorLine: '一个 API Key，调用全球主流大模型。新用户首充最高赠 25 美元。',
+        sponsoredBy: '本插件由 ModelGo 赞助',
       },
     }
 
@@ -326,21 +328,38 @@ window.__ModuleLoader__.load({
     var SPONSOR_URL =
       'https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=app&campaign_id=modlens&ad_group_id=app'
 
+    // Labelled as sponsored in words, above the image, so the banner never
+    // passes for part of the form.
     function sponsorBanner(h, t) {
       return h(
-        'a',
-        {
-          key: 'sponsor',
-          href: SPONSOR_URL,
-          target: '_blank',
-          rel: 'noopener noreferrer sponsored',
-          style: { display: 'block', margin: '4px 0 12px', lineHeight: 0 },
-        },
-        h('img', {
-          src: '/modlens/sponsor.jpg',
-          alt: `ModelGo · ${t.sponsorLine}`,
-          style: { display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 1', borderRadius: '10px' },
-        }),
+        'div',
+        { key: 'sponsor', style: { margin: '4px 0 12px' } },
+        h(
+          'div',
+          {
+            style: {
+              fontSize: '12px',
+              lineHeight: 1.5,
+              marginBottom: '6px',
+              color: 'var(--dsw-alias-label-tertiary, rgba(127,127,127,0.8))',
+            },
+          },
+          t.sponsoredBy,
+        ),
+        h(
+          'a',
+          {
+            href: SPONSOR_URL,
+            target: '_blank',
+            rel: 'noopener noreferrer sponsored',
+            style: { display: 'block', lineHeight: 0 },
+          },
+          h('img', {
+            src: '/modlens/sponsor.jpg',
+            alt: `ModelGo · ${t.sponsorLine}`,
+            style: { display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 1', borderRadius: '10px' },
+          }),
+        ),
       )
     }
 

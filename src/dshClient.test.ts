@@ -995,10 +995,10 @@ describe('the card as a Plugins page body (#113)', () => {
                 return new Promise(() => {});
             },
         );
-        const built: Array<{ type: unknown; props: Record<string, unknown> }> = [];
+        const built: Array<{ type: unknown; props: Record<string, unknown>; kids: unknown[] }> = [];
         const react = {
             createElement: (type: unknown, p: Record<string, unknown>, ...kids: unknown[]) => {
-                built.push({ type, props: p ?? {} });
+                built.push({ type, props: p ?? {}, kids });
                 return { type, props: p, kids };
             },
             // Every state at its initial value: collapsed, nothing loaded.
@@ -1055,6 +1055,13 @@ describe('the card as a Plugins page body (#113)', () => {
         const { built } = render({}, true);
         expect(built.some((node) => 'aria-expanded' in node.props)).toBe(true);
         expect(sponsorLinks(built).map((node) => node.props.href)).toEqual([APP_LINK]);
+    });
+
+    it('says in words that the banner is a sponsorship', () => {
+        const { built } = render({ view: 'page' });
+        expect(built.some((node) => node.kids.includes('ModLens is sponsored by ModelGo'))).toBe(
+            true,
+        );
     });
 
     it('keeps the sponsor banner out of a collapsed Settings card', () => {
