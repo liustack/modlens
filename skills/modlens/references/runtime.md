@@ -8,7 +8,7 @@ shell syntax.
 
 ## Pinned version
 
-- Pinned CLI version: 3.27.6
+- Pinned CLI version: 3.28.0
 - npm package: `@liustack/modlens`
 - CLI binary name: `modlens`
 
