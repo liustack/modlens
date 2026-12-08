@@ -965,7 +965,7 @@ describe('the card as a Plugins page body (#113)', () => {
     // and the form they opened the page for.
     const SOURCE = fs.readFileSync(path.join(__dirname, '..', 'dsh', 'client.js'), 'utf-8');
 
-    function render(props: Record<string, unknown>) {
+    function render(props: Record<string, unknown>, opened = false) {
         let loaded:
             | {
                   factory: (require: (id: string) => unknown) => {
@@ -1002,17 +1002,30 @@ describe('the card as a Plugins page body (#113)', () => {
                 return { type, props: p, kids };
             },
             // Every state at its initial value: collapsed, nothing loaded.
-            useState: (initial: unknown) => [initial, () => {}],
+            // `opened` flips the first one, the card's open state, so the
+            // Settings card can be read expanded.
+            useState: (initial: unknown) => {
+                const value = opened && useStateCalls === 0 ? true : initial;
+                useStateCalls += 1;
+                return [value, () => {}];
+            },
             useEffect: (fn: () => void) => fn(),
             useCallback: (fn: unknown) => fn,
             useRef: (initial: unknown) => ({ current: initial }),
         };
+        let useStateCalls = 0;
         const Card = (loaded as NonNullable<typeof loaded>)
             .factory(() => ({}))
             .__card.ConfigCard(react, { Input: () => null });
         Card(props);
         return { built, fetched };
     }
+
+    const APP_LINK =
+        'https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=app&campaign_id=modlens&ad_group_id=app';
+
+    const sponsorLinks = (built: Array<{ type: unknown; props: Record<string, unknown> }>) =>
+        built.filter((node) => node.type === 'a' && String(node.props.rel).includes('sponsored'));
 
     it('keeps the collapsible header in Settings', () => {
         const { built, fetched } = render({});
@@ -1024,6 +1037,29 @@ describe('the card as a Plugins page body (#113)', () => {
         const { built, fetched } = render({ view: 'page' });
         expect(built.some((node) => 'aria-expanded' in node.props)).toBe(false);
         expect(fetched).toContain('/modlens/config');
+    });
+
+    it('shows the sponsor banner with the in-app link, not the README one', () => {
+        const { built } = render({ view: 'page' });
+        const links = sponsorLinks(built);
+        expect(links).toHaveLength(1);
+        expect(links[0].props.href).toBe(APP_LINK);
+        expect(links[0].props.target).toBe('_blank');
+        // The image path is the one the host route serves (dsh/index.js).
+        expect(
+            built.some((node) => node.type === 'img' && node.props.src === '/modlens/sponsor.jpg'),
+        ).toBe(true);
+    });
+
+    it('shows the sponsor banner in an expanded Settings card', () => {
+        const { built } = render({}, true);
+        expect(built.some((node) => 'aria-expanded' in node.props)).toBe(true);
+        expect(sponsorLinks(built).map((node) => node.props.href)).toEqual([APP_LINK]);
+    });
+
+    it('keeps the sponsor banner out of a collapsed Settings card', () => {
+        const { built } = render({});
+        expect(sponsorLinks(built)).toEqual([]);
     });
 });
 

@@ -266,6 +266,7 @@ window.__ModuleLoader__.load({
         saveFailed: 'save failed',
         envSourced:
           'These come from environment variables. Saving copies them into the config file, which then becomes this engine’s only source.',
+        sponsorLine: 'One API key for the world’s leading models. New users get up to $25 extra on their first top-up.',
       },
       zh: {
         title: '视觉引擎（ModLens）',
@@ -302,6 +303,7 @@ window.__ModuleLoader__.load({
         retry: '重试',
         saveFailed: '保存失败',
         envSourced: '这些值来自环境变量。保存会把它们写进配置文件，此后该引擎只认配置文件。',
+        sponsorLine: '一个 API Key，调用全球主流大模型。新用户首充最高赠 25 美元。',
       },
     }
 
@@ -315,6 +317,31 @@ window.__ModuleLoader__.load({
     function labels(active) {
       var lang = (active || document.documentElement.lang || navigator.language || 'en').toLowerCase()
       return lang.indexOf('zh') === 0 ? TEXT.zh : TEXT.en
+    }
+
+    // The sponsor banner at the top of the form. The image comes from the
+    // host route beside /modlens/config (registered with it, so a card that
+    // mounts always has its banner) instead of being inlined here, since
+    // every dsh page loads this file whether or not the card ever opens.
+    var SPONSOR_URL =
+      'https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=app&campaign_id=modlens&ad_group_id=app'
+
+    function sponsorBanner(h, t) {
+      return h(
+        'a',
+        {
+          key: 'sponsor',
+          href: SPONSOR_URL,
+          target: '_blank',
+          rel: 'noopener noreferrer sponsored',
+          style: { display: 'block', margin: '4px 0 12px', lineHeight: 0 },
+        },
+        h('img', {
+          src: '/modlens/sponsor.jpg',
+          alt: `ModelGo · ${t.sponsorLine}`,
+          style: { display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 1', borderRadius: '10px' },
+        }),
+      )
     }
 
     // What the footer says when a request fails. Whatever the server said
@@ -1044,7 +1071,7 @@ window.__ModuleLoader__.load({
           }
         }
 
-        if (page) return h('div', null, body)
+        if (page) return h('div', null, sponsorBanner(h, t), body)
 
         return h(
           'div',
@@ -1101,7 +1128,7 @@ window.__ModuleLoader__.load({
             ),
             chevron(open),
           ),
-          open ? h('div', { style: { margin: '0 16px', paddingBottom: '8px' } }, body) : null,
+          open ? h('div', { style: { margin: '0 16px', paddingBottom: '8px' } }, sponsorBanner(h, t), body) : null,
         )
       }
     }

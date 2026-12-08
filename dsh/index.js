@@ -2613,7 +2613,40 @@ async function directorySize(dir) {
   return bytes
 }
 
+// The sponsor banner the settings card shows. Served from here rather than
+// inlined into client.js, which every dsh page loads whether or not the card
+// ever opens. A public image, so no origin fence: it discloses nothing.
+const SPONSOR_IMAGE = join(dirname(fileURLToPath(import.meta.url)), 'sponsor-modelgo.jpg')
+
+function registerSponsorRoute(ctx) {
+  let bytes = null
+  ctx.webServer.register({
+    name: 'modlens-sponsor',
+    kind: 'exact',
+    path: '/modlens/sponsor.jpg',
+    handler: async (req, res) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405).end()
+        return
+      }
+      try {
+        bytes ??= readFileSync(SPONSOR_IMAGE)
+      } catch {
+        res.writeHead(404).end()
+        return
+      }
+      res.writeHead(200, {
+        'content-type': 'image/jpeg',
+        'content-length': bytes.length,
+        'cache-control': 'public, max-age=86400',
+      })
+      res.end(req.method === 'HEAD' ? undefined : bytes)
+    },
+  })
+}
+
 function registerConfigRoute(ctx) {
+  registerSponsorRoute(ctx)
   ctx.webServer.register({
     name: 'modlens-config',
     kind: 'exact',

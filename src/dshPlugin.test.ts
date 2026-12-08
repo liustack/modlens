@@ -2636,7 +2636,11 @@ describe('dsh paste-to-path host route', () => {
         // nothing about whether the engine can be configured, so the settings
         // card's route stays and only this one goes.
         const withoutPaste = await routeOf({ pasteToPath: false });
-        expect(withoutPaste.map((route) => route.name)).toEqual(['modlens-config']);
+        // The sponsor banner rides with the card: it is only ever shown there.
+        expect(withoutPaste.map((route) => route.name)).toEqual([
+            'modlens-sponsor',
+            'modlens-config',
+        ]);
         const withoutBoth = await routeOf({ pasteToPath: false, settingsCard: false });
         expect(withoutBoth).toEqual([]);
     });
