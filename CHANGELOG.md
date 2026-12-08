@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.28.0 - 2026-12-08
+
+- **dsh: turning the plugin off now takes its web routes with it ([#136](https://github.com/liustack/modlens/issues/136)).** dsh hands back a remover when a route is registered and leaves it to the caller, and modlens dropped it. So after turning modlens off in the Plugins page, `/modlens/paste` and `/modlens/config` kept answering from the stopped instance, and turning it back on failed with `duplicate exact route` and only a log line, leaving the old handlers and old config in charge until dsh restarted. The routes now belong to the web server's scope and leave with the plugin, and the model-list listener behind the paste route moved there too, so it no longer piles up each time the web server comes back. Thanks to @alpha-beta-eta for the exact cause and fix.
+- **dsh: the settings card shows a sponsor banner.** ModelGo sponsors ModLens, and its banner sits at the top of the engine settings form. The image is served by the plugin's own route, so the page script stays the same size.
+
 ## 3.27.6 - 2026-11-25
 
 - **dsh: `modlens_read_image` takes the evidence's `attachment-id:` line as written ([#133](https://github.com/liustack/modlens/issues/133)).** Pasted-image evidence prints `attachment-id: sha256:…` and the tool description says to pass the id, but only the bare `sha256:…` value was recognized. A model that passed the whole line fell through to the file branch and got `Input image not found` for a path that looked real. A value starting with the `attachment-id:` label is now read as an id: with a valid id it hits the same read and cache as the bare form, and anything else after the label gets the usual fixed refusal. The call card no longer shows the line as a file location. Thanks to @shyxhl for the exact root cause.
