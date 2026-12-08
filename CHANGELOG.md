@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.28.1 - 2026-12-08
+
+- **dsh: the settings card says the banner is a sponsorship.** A line above the banner reads "ModLens is sponsored by ModelGo" (本插件由 ModelGo 赞助 in Chinese), so it does not pass for part of the form.
+- **README: the banners show on the dsh plugin page.** dsh drops raw HTML when it renders a plugin's README, and both banners were HTML images, so the page showed neither. They are now Markdown images and appear there too.
+
 ## 3.28.0 - 2026-12-08
 
 - **dsh: turning the plugin off now takes its web routes with it ([#136](https://github.com/liustack/modlens/issues/136)).** dsh hands back a remover when a route is registered and leaves it to the caller, and modlens dropped it. So after turning modlens off in the Plugins page, `/modlens/paste` and `/modlens/config` kept answering from the stopped instance, and turning it back on failed with `duplicate exact route` and only a log line, leaving the old handlers and old config in charge until dsh restarted. The routes now belong to the web server's scope and leave with the plugin, and the model-list listener behind the paste route moved there too, so it no longer piles up each time the web server comes back. Thanks to @alpha-beta-eta for the exact cause and fix.
