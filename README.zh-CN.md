@@ -11,7 +11,8 @@
   <a href="skills/modlens/references/configure.zh-CN.md">配置</a> ·
   <a href="docs/troubleshooting.zh-CN.md">故障排查</a> ·
   <a href="docs/security.zh-CN.md">安全</a> ·
-  <a href="https://github.com/liustack/modsearch"><b>🔍 ModSearch（DSH 最强免费联网搜索插件）</b></a>
+  <a href="https://github.com/liustack/modsearch"><b>🔍 ModSearch（DSH 最强免费联网搜索插件）</b></a> ·
+  <a href="https://github.com/liustack/mywhale"><b>🐋 MyWhale（把心里的事交给 DeepSeek 办到底）</b></a>
 </p>
 
 <p align="center">
@@ -30,6 +31,14 @@ DeepSeek 的主力对话模型和 GLM-5.3 本体仍是纯文本，无法读图�
 [![ModelGo：一个 API Key，调用全球主流大模型](https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg)](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)
 
 感谢 **[ModelGo](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)** 赞助 ModLens。ModelGo 提供企业级 AI 大模型 API，一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等热门模型及图片、语音、视频多模态模型。**注册享 6 折 DeepSeek V4.1 Flash，首充最高赠 25 美元。**
+
+## 🐋 作者新作：MyWhale
+
+[![MyWhale：目标驱动的个人 agent](https://raw.githubusercontent.com/liustack/mywhale/main/brand/mywhale-banner.png)](https://github.com/liustack/mywhale)
+
+ModLens 让 DeepSeek 看得见，**[MyWhale](https://github.com/liustack/mywhale) 让它替你把心里挂着的事办到底。** 发 1.4，三月底去东京，每个月账对得上：聊天框答完一个问题，这件事还是你自己挂着。MyWhale 是一个 Mac 应用，每头鲸鱼守一个目标。你只是说话，它记下目标、记住来龙去脉，该做的自己做，该问的才来问你。跑在 DeepSeek Harness 上，用你自己的 DeepSeek 账号。
+
+还在开发中。到[仓库](https://github.com/liustack/mywhale)点 Watch，选 Custom，勾上 Releases，出版本时 GitHub 会通知你。
 
 ## 交流
 

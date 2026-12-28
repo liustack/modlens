@@ -11,7 +11,8 @@
   <a href="skills/modlens/references/configure.md">Configuration</a> ·
   <a href="docs/troubleshooting.md">Troubleshooting</a> ·
   <a href="docs/security.md">Security</a> ·
-  <a href="https://github.com/liustack/modsearch"><b>🔍 ModSearch (the best free web search plugin for DSH)</b></a>
+  <a href="https://github.com/liustack/modsearch"><b>🔍 ModSearch (the best free web search plugin for DSH)</b></a> ·
+  <a href="https://github.com/liustack/mywhale"><b>🐋 MyWhale (hand what's on your mind to DeepSeek and see it through)</b></a>
 </p>
 
 <p align="center">
@@ -30,6 +31,14 @@ DeepSeek's flagship chat models, and GLM-5.3 itself, are text-only and cannot re
 [![ModelGo: one API key for the world's leading models](https://raw.githubusercontent.com/liustack/modlens/main/assets/sponsors/modelgo-banner.jpg)](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)
 
 Thanks to **[ModelGo](https://modelgo.ai/?utm_source=modlens&utm_medium=sponsorship&utm_content=readme&campaign_id=modlens&ad_group_id=readme)** for sponsoring ModLens. ModelGo provides an enterprise-grade AI model API: one API key reaches Claude, GPT, Gemini, DeepSeek and other popular models, plus image, speech and video models. **Sign up for 40% off DeepSeek V4.1 Flash, and get up to $25 extra on your first top-up.**
+
+## 🐋 New from the author: MyWhale
+
+[![MyWhale: a goal-driven personal agent](https://raw.githubusercontent.com/liustack/mywhale/main/brand/mywhale-banner.png)](https://github.com/liustack/mywhale)
+
+ModLens lets DeepSeek see. **[MyWhale](https://github.com/liustack/mywhale) lets it carry what's on your mind all the way through.** Ship 1.4, go to Tokyo at the end of March, get the books to balance every month: a chat box answers one question, and you are still the one carrying the thing. MyWhale is a Mac app, and each whale in it keeps one goal. You just talk. It writes the goal down and remembers the whole story, does what it can on its own, and comes to you only when there is something to ask. It runs on DeepSeek Harness with your own DeepSeek account.
+
+Still in development. On [the repository](https://github.com/liustack/mywhale), click Watch, choose Custom, and tick Releases: GitHub will tell you when there is a version.
 
 ## Talk to us
 
